@@ -16,6 +16,10 @@ A Model Context Protocol (MCP) server for searching and browsing Norwegian marke
 - **Search** with filters for boat class, length, engine power/type/fuel, year, and price
 - **Item details** with full specs (length, width, speed, engine, materials, etc.)
 
+### FINN.no Jobs
+- **Search** job ads with filters for region, job function, industry, full/part time, employment form, sector, experience level, education, home office, working language and deadline
+- **Job ad details** including description as text, employer, address, deadline, key facts, FINN's short summary, skills and contact names
+
 ### FINN.no Holiday Homes
 - **Destination autocomplete** to discover locations and result counts
 - **Property details** including pricing, beds, facilities, house rules, and images
@@ -38,6 +42,8 @@ node src/cli.js search_finn_torget --query "harrington" --price_to 1500 --shippi
 node src/cli.js get_finn_torget_item --finn_code 343932826
 node src/cli.js search_finn_cars --fuel Elektrisk --price_to 300000
 node src/cli.js search_klarna --query "FiiO K11"
+node src/cli.js search_finn_jobs --query "forretningsutvikler" --location 1.20001.20061 --sort PUBLISHED_DESC
+node src/cli.js get_finn_job --finn_code 479709920
 ```
 
 Parameter names match MCP inputs, including underscores. Repeat array flags, for example
@@ -105,10 +111,11 @@ Config file locations:
 - "Find holiday cabins in Lofoten"
 - "Compare prices for Raspberry Pi 4 on Klarna"
 - "Get details for FINN item 343932826"
+- "Find product manager jobs in Oslo published this week"
 
 ## Search result counts
 
-FINN searches (Torget, cars, boats, and B2B) return:
+FINN searches (Torget, cars, boats, B2B, and jobs) return:
 
 - `total_results`: total matches reported by FINN, across pages.
 - `page`: current page reported by FINN.
